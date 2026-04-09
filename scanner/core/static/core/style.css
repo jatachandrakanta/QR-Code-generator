@@ -1,0 +1,128 @@
+*{
+    padding:0;
+    margin:0;
+
+}
+html,body{
+    height: 100%;
+    background-color: aliceblue;
+}
+
+/*style for navigation bar*/
+nav{
+    background-color: #2c3e50;/*Dark background color*/
+    padding:10px 20px;/*adds padding around the nav*/
+
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);/*subtile shadow for a 3d effect*/
+}
+nav li{
+    list-style: none;/*removes bullet points*/
+    display: inline-block;/* makes the list horizontal*/
+    margin-right: 15px;/*space between item*/
+}
+nav a{
+    text-decoration: none;/*removes underline*/
+    color:#ecf0f1;/*lightcolor for link*/
+    font-size: 16px;/*adjust the font size*/
+    padding:8px 15px;/*padding around each link*/
+    transition:background-color 0.3s,color 0.3s;
+    /*smooth transtion effect */
+    border-radius: 5px;
+
+}
+nav a:hover{
+    background-color: #1abc9c;/*changes bckgound on hover*/
+    color:#ffffff/*white color on hover*/
+}
+
+.main-heading{
+    text-align: center;
+    padding: 10px;
+    font-size: 3rem;
+}
+/*center the container*/
+.center-container{
+    display: flex;
+    justify-content: center;
+}
+/*container for centering content*/
+
+.container{
+    text-align: center;/*center text inside the container*/
+    background-color: #ffffff;/*white background color contrats*/
+    padding:20px;/*padding around the container*/
+    border-radius: 8px;/* rounded conrener*/
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 500px;/*responsive width*/
+    width:100%;
+}
+h1{
+    margin-top:0;/*remove default top margin*/
+    font-size:24px;/*adjust the heading size*/
+    color: #333;/*darker text color */
+    margin-bottom: 20px;/*space betweem the heading and the form */
+}
+
+/*style for the form */
+form{
+    margin-bottom: 20px;/*space between the form and the Qr preview*/
+}
+
+/*style for the input*/
+form input[type='text']{
+    width: 100%;/*full width inut*/
+    padding: 10px;/*padding inside the input*/
+    margin: 10px 0;/*space between input and button*/
+    border-radius: 5px;/*rounded input corner*/
+    border: 1px solid #ddd;/*light border*/
+    box-sizing: border-box;/*make padding count towards the width*/
+    font-size: 16px;/*readbel font size*/
+}
+
+
+/*style for the button*/
+
+form button{
+    background-color: #1abc9c;/*primary button color*/
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;/*buttom padding*/
+    border-radius: 5px;
+    cursor: pointer;/*pointer cursor on hover*/
+    transition: background-color 0.3s;/*smooth hover effect*/
+}
+
+form button:hover{
+    background-color: #16a085;
+
+}
+/*style for the qr code preivew container*/
+
+.qr-preview{
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.qr-preview h2{
+    margin-top: 0;
+    font-size: 20px;
+    color: #333;
+}
+.qr-preview img{
+    max-width: 100%;
+    height: auto;/*maintain aspect retion*/
+    margin-top: 10px;
+
+}
+.download-button{
+    margin-top: 10px;
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+}

@@ -1,0 +1,47 @@
+{%extends "core/base.html"%}
+{% block title %}Scan QR{% endblock title%}
+{% block content %}
+<div class="center-container">
+    <div class="container">
+         <h1>Scan QR Code</h1>
+        <form action="{% url 'scan_qr' %}" method="post">
+            {% csrf_token%}
+            <input type="text" name="mobile_number"placeholder="Enter 10-digit mobile number" required pattern="\d{10}">
+            <input type="file" name="qr_image" accept="image/*" id="qr-input">
+            <button type="submit">Scan</button>
+        </form>
+        <h2>{{result}}</h2>
+    </div>
+</div>
+<script>
+    //preview the uploaded qr code image before submitting
+
+    const qrInput = document.getElementById('qr-input');
+    qrInput.addEventListener('change',function(event){
+        const file=event.target.files[0];
+        if(file){
+            const reader=new FileReader();
+            reader.onload=function(e){
+                const img=document.createElement('img');
+                img.src=e.target.result;
+                img.alt="QR Code preview";
+                img.style.maxWidth="200px";
+                img.style.marginLeft="20px";
+                img.style.border="1px solid #ddd";
+                img.style.borderRadius="8px";
+                img.style.padding="5px";
+
+                //Replace or add the preview image-->
+
+                const previewContainer =document.querySelector('.qr-preview');
+                if(previewContainer.querySelector('img')){
+                    previewContainer.querySelector("img").remove()
+                    remove();
+                }
+                previewContainer.prepend(img);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+{% endblock content%}
